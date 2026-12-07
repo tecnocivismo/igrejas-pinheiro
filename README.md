@@ -149,6 +149,17 @@ Depois disso:
 2. Abra um **Pull Request** — ou, se preferir não mexer em código, abra uma [issue](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new) contando a história. Ela é transcrita para o site.
 3. A ficha só ganha o selo **publicada** depois que a própria igreja revisa nomes, datas e ênfases.
 
+### Campos opcionais da ficha
+
+Além dos campos acima, a ficha aceita blocos que aparecem só quando preenchidos. Igreja sem o dado simplesmente não mostra o bloco: não há campo vazio nem texto de lacuna.
+
+- `familia` e `tracos`: tradição (ex.: `"Reformada"`, com `tracos: ["Presbiteriana (IPB)"]`).
+- `dia_de_guarda`: `"sabado"`, `"dia-do-senhor"` ou `"nenhum"`. Sabatista é quem guarda o sábado.
+- `presbiterio`: nome do presbitério, para igrejas presbiterianas.
+- `cronograma`, `sociedades`, `pastores`, `redes`: listas simples (veja `content/igrejas/presbiteriana.md`).
+- `pregacoes`: cada mensagem tem `slug` (vira a âncora do link), `data` (formato `AAAA-MM-DD`), `titulo`, `texto`, `tipo` (ex.: `"Culto público"` ou `"UMP"`), `pregador` e `anotacoes`, com subitens em `subs`. A primeira da lista é a **mensagem do dia**, em destaque na home.
+- `liturgias`: cada uma tem `titulo`, `sociedade` e `itens`, e pode ter `nota`.
+
 ### Projetos sociais
 
 Projetos ficam em `content/projetos/` e aparecem na home e no mapa com um marcador em losango. Podem estar ligados a uma igreja ou ser independentes:
