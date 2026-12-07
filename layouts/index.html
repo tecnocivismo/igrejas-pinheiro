@@ -22,6 +22,19 @@
   </div>
 </section>
 
+{{- $msgPagina := false -}}
+{{- range $igrejas -}}{{- $pg := . -}}{{- with .Params.pregacoes -}}{{- if not $msgPagina -}}{{- $msgPagina = $pg -}}{{- end -}}{{- end -}}{{- end }}
+{{- with $msgPagina }}{{ with index .Params.pregacoes 0 }}
+<section class="mensagem-dia" aria-label="Mensagem do dia">
+  <div>
+    <p class="olho">Mensagem do dia{{ with .data }} · {{ dateFormat "02/01/2006" . }}{{ end }}</p>
+    <h2>{{ .titulo }}</h2>
+    <p class="mensagem-meta">{{ .texto }}{{ with .pregador }} · {{ . }}{{ end }}</p>
+  </div>
+  <a class="botao" href="{{ $msgPagina.RelPermalink }}#{{ .slug }}">Ler a mensagem</a>
+</section>
+{{ end }}{{ end }}
+
 <section id="mapa" class="explorar" aria-label="Mapa e lista de igrejas">
   <div class="lista">
     <h2 class="lista-titulo">{{ if or $projetos $graca }}No mapa{{ else }}Igrejas mapeadas{{ end }}</h2>
