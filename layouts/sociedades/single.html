@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{- $igreja := index hugo.Data.igrejas .Params.igreja -}}
+{{- $soc := index (where $igreja.sociedades "sigla" .Params.sigla) 0 -}}
+{{- $mensagens := where $igreja.pregacoes "grupo" .Params.sigla -}}
+<article class="pagina">
+  <header class="pagina-cabeca">
+    <p class="olho">Sociedade · {{ $igreja.nome }}</p>
+    <h1>{{ $soc.nome }}</h1>
+    <p class="badges">
+      <span class="badge neutro">{{ $soc.sigla }}</span>
+      {{ with $soc.instagram }}<a class="badge publicada" href="https://instagram.com/{{ . }}" rel="noopener">@{{ . }}</a>{{ end }}
+    </p>
+  </header>
+
+  <div class="corpo">
+    <div class="principal">
+      {{ with $soc.liturgias }}
+      <section class="bloco-ficha" id="liturgias">
+        <h2 class="subtitulo">Liturgias</h2>
+        {{ range $i, $l := . }}
+        <details class="liturgia"{{ if eq $i 0 }} open{{ end }}>
+          <summary>{{ $l.titulo }}</summary>
+          {{ with $l.nota }}<p class="nota">{{ . }}</p>{{ end }}
+          <ol class="passos">{{ range $l.itens }}<li>{{ . }}</li>{{ end }}</ol>
+        </details>
+        {{ end }}
+      </section>
+      {{ end }}
+
+      {{ with $mensagens }}
+      <section class="bloco-ficha" id="mensagens">
+        <h2 class="subtitulo">Mensagens</h2>
+        {{ range $i, $p := . }}{{ partial "pregacao.html" (dict "p" $p "pagina" $.Permalink "open" (eq $i 0)) }}{{ end }}
+      </section>
+      {{ end }}
+    </div>
+
+    <aside class="lateral">
+      <div class="bloco">
+        <h2 class="bloco-titulo">Contato</h2>
+        <dl class="dados">
+          {{ with $soc.instagram }}<dt>Sociedade</dt><dd><a href="https://instagram.com/{{ . }}" rel="noopener">@{{ . }}</a></dd>{{ end }}
+          {{ with $soc.presidente }}
+          <dt>Presidente</dt>
+          <dd>{{ .nome }}{{ with .instagram }}<br><a href="https://instagram.com/{{ . }}" rel="noopener">@{{ . }}</a>{{ end }}</dd>
+          {{ end }}
+        </dl>
+      </div>
+      <div class="bloco">
+        <h2 class="bloco-titulo">Igreja</h2>
+        <p><a href="{{ "/igrejas/presbiteriana/" | relURL }}">{{ $igreja.nome }}</a></p>
+      </div>
+    </aside>
+  </div>
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{- with resources.Get "js/pregacoes.js" }}
+{{ $js := . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{ end }}
