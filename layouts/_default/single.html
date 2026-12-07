@@ -23,67 +23,51 @@
         {{ .Content }}
       </div>
 
-      {{ with .Params.cronograma }}
+      {{- $d := index hugo.Data.igrejas .File.ContentBaseName -}}
+      {{- with $d }}
+
+      {{ with .cronograma }}
       <section class="bloco-ficha" id="cronograma">
         <h2 class="subtitulo">Cronograma</h2>
         <dl class="cron">
           {{ range . }}
-          <div><dt>{{ with .dia }}{{ . }}{{ else }}Outros encontros{{ end }}</dt><dd>{{ .item }}</dd></div>
+          <div><dt>{{ .dia }}</dt><dd>{{ .item }}{{ with .horario }} <span class="hora">{{ . }}</span>{{ end }}</dd></div>
           {{ end }}
         </dl>
       </section>
       {{ end }}
 
-      {{ with .Params.pregacoes }}
-      <section class="bloco-ficha" id="pregacoes">
-        <h2 class="subtitulo">Pregações</h2>
-        {{ range . }}
-        <details class="pregacao" id="{{ .slug }}"{{ if eq (index $.Params.pregacoes 0).slug .slug }} open{{ end }}>
-          <summary>
-            <span class="p-titulo">{{ .titulo }}</span>
-            <span class="p-tipo">{{ .tipo }}</span>
-            {{ with .data }}<span class="p-data">{{ dateFormat "02/01/2006" . }}</span>{{ end }}
-          </summary>
-          <p class="p-meta">{{ with .texto }}{{ . }}{{ end }}{{ with .pregador }}{{ if $.Params.pregacoes }} · {{ . }}{{ end }}{{ end }}</p>
-          <p class="p-acao"><button type="button" class="copiar" data-copy="{{ $.Permalink }}#{{ .slug }}">Copiar link desta mensagem</button></p>
-          <ol class="anotacoes">
-            {{ range .anotacoes }}
-            <li>{{ .texto }}
-              {{ with .subs }}
-              <ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
-              {{ end }}
-            </li>
-            {{ end }}
-          </ol>
-          {{ with .aplicacao }}<p class="p-aplic"><strong>Aplicação:</strong> {{ . }}</p>{{ end }}
+      {{ with .culto_publico }}
+      <section class="bloco-ficha" id="culto-publico">
+        <h2 class="subtitulo">Culto público</h2>
+        {{ with $d.hinario }}<p class="nota">Hinário: {{ .nome }} ({{ .sigla }})</p>{{ end }}
+        <details class="liturgia" open>
+          <summary>Liturgia</summary>
+          <ol class="passos">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
         </details>
+        {{ with where $d.pregacoes "grupo" "culto-publico" }}
+        <h3 class="subsub">Mensagens</h3>
+        {{ range $i, $p := . }}{{ partial "pregacao.html" (dict "p" $p "pagina" $.Permalink "open" (eq $i 0)) }}{{ end }}
         {{ end }}
       </section>
       {{ end }}
 
-      {{ with .Params.sociedades }}
+      {{ with .sociedades }}
       <section class="bloco-ficha" id="sociedades">
         <h2 class="subtitulo">Sociedades</h2>
-        <ul class="socs">
-          {{ range . }}
-          <li><strong>{{ .sigla }}</strong> <span>{{ .nome }}</span></li>
+        <div class="socs">
+          {{ range . }}{{ $s := . }}
+          {{ with site.GetPage (printf "/sociedades/%s" (lower $s.sigla)) }}
+          <a class="soc" href="{{ .RelPermalink }}"><b>{{ $s.sigla }}</b><span>{{ $s.nome }}</span><em>Entrar →</em></a>
+          {{ else }}
+          <div class="soc passivo"><b>{{ $s.sigla }}</b><span>{{ $s.nome }}</span></div>
           {{ end }}
-        </ul>
+          {{ end }}
+        </div>
       </section>
       {{ end }}
 
-      {{ with .Params.liturgias }}
-      <section class="bloco-ficha" id="liturgias">
-        <h2 class="subtitulo">Liturgias</h2>
-        {{ range . }}
-        <details class="liturgia">
-          <summary>{{ .titulo }} <span class="soc-tag">{{ .sociedade }}</span></summary>
-          {{ with .nota }}<p class="nota">{{ . }}</p>{{ end }}
-          <ol>{{ range .itens }}<li>{{ . }}</li>{{ end }}</ol>
-        </details>
-        {{ end }}
-      </section>
-      {{ end }}
+      {{- end }}
 
       {{ with .Params.pastores }}
       <section class="bloco-ficha" id="pastores">
@@ -293,7 +277,7 @@
 {{ end }}
 
 {{ define "scripts" }}
-{{- if .Params.pregacoes }}
+{{- if (index hugo.Data.igrejas .File.ContentBaseName).pregacoes }}
 {{- with resources.Get "js/pregacoes.js" }}
 {{ $js := . | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

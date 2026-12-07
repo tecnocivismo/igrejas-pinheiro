@@ -1,0 +1,17 @@
+{{- $p := .p -}}
+<details class="pregacao" id="{{ $p.slug }}"{{ if .open }} open{{ end }}>
+  <summary>
+    <span class="p-titulo">{{ $p.titulo }}</span>
+    {{ with $p.data }}<span class="p-data">{{ dateFormat "02/01/2006" . }}</span>{{ end }}
+  </summary>
+  <p class="p-meta">{{ with $p.texto }}{{ . }}{{ end }}{{ with $p.pregador }} · {{ . }}{{ end }}</p>
+  <p class="p-acao"><button type="button" class="copiar" data-copy="{{ .pagina }}#{{ $p.slug }}">Copiar link desta mensagem</button></p>
+  <ol class="anotacoes">
+    {{ range $p.anotacoes }}
+    <li>{{ .texto }}
+      {{ with .subs }}<ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+  {{ with $p.aplicacao }}<p class="p-aplic"><strong>Aplicação:</strong> {{ . }}</p>{{ end }}
+</details>
