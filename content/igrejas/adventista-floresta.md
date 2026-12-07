@@ -3,6 +3,7 @@ title: "Igreja Adventista do Sétimo Dia — Floresta"
 rotulo: "Adventista Floresta"
 denominacao: "Adventista"
 governo: "Representativa"
+vinculo: "Associação Maranhense Norte da Igreja Adventista do Sétimo Dia"
 fundacao:
 bairro: "Floresta"
 endereco: "Rua Filipe Morães, 587 — Pinheiro — MA"
@@ -13,10 +14,19 @@ precisao: "aproximada"
 status: "revisao"
 atualizado: "novembro de 2026"
 resumo: "A congregação adventista do bairro Floresta, no ponto indicado no mapa público. Endereço e história ainda em revisão."
-descricao: "Igreja Adventista do Sétimo Dia — Floresta, em Pinheiro (MA): localização aproximada e ficha aberta para receber a história da comunidade."
-fonte: "Coordenadas do ponto registrado em mapa público; a rua do endereço não pôde ser conferida no mapa aberto. Nenhum depoimento registrado até agora."
+familia: "Adventista"
+tracos: ["Igreja Adventista do Sétimo Dia"]
+dia_de_guarda: "sabado"
+presbiterio:
+origem:
+  nome: ""
+  igreja: ""
+ramificacoes: []
+linha_do_tempo: []
+redes: []
+doutrina: []
+fonte: "Coordenadas do ponto registrado em mapa público; a rua do endereço não pôde ser conferida no OpenStreetMap. Nenhum depoimento registrado até agora."
 ---
-
 ## O que já sabemos
 
 A congregação leva o nome do bairro onde se reúne, a Floresta, na zona sul da cidade, e segue a mesma vida litúrgica das demais igrejas adventistas: Escola Sabatina e culto de adoração no sábado, encontros de oração no meio da semana.

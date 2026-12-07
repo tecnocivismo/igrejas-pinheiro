@@ -3,6 +3,7 @@ title: "Catedral das Assembleias de Deus Missão — Ministério de Pinheiro"
 rotulo: "AD Missão"
 denominacao: "Assembleia de Deus"
 governo: "Convencional"
+vinculo: "Convenção Geral das Assembleias de Deus no Brasil"
 fundacao:
 bairro: "Centro"
 endereco: "Rua Abraão Soares, 1258 — Pinheiro — MA"
@@ -13,10 +14,19 @@ precisao: "exata"
 status: "revisao"
 atualizado: "novembro de 2026"
 resumo: "A sede do Ministério de Pinheiro, uma das famílias assembleianas da cidade. Está no mapa; a história ainda não."
-descricao: "Catedral das Assembleias de Deus Missão — Ministério de Pinheiro (MA): localização e ficha aberta para receber a história da comunidade."
+familia: "Pentecostal"
+tracos: ["Assembleia de Deus (Convencional)"]
+dia_de_guarda: "dia-do-senhor"
+presbiterio:
+origem:
+  nome: ""
+  igreja: ""
+ramificacoes: []
+linha_do_tempo: []
+redes: []
+doutrina: []
 fonte: "Localização conferida em mapa público. Nenhum depoimento registrado até agora."
 ---
-
 ## O que já sabemos
 
 A Catedral das Assembleias de Deus Missão, sede do Ministério de Pinheiro, fica na Rua Abraão Soares. Como acontece com boa parte das Assembleias de Deus, o ministério nasceu de um trabalho de evangelização e se desdobrou em congregações espalhadas pelos bairros — cada uma com vida própria, e todas ligadas à mesma convenção.

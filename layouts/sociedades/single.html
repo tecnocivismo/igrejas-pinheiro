@@ -1,6 +1,12 @@
 {{ define "main" }}
-{{- $igreja := index hugo.Data.igrejas .Params.igreja -}}
+{{- $igreja := index site.Data.igrejas .Params.igreja -}}
+{{- if not $igreja }}
+<div class="pagina-cabeca"><p class="fonte faltando">Dados da igreja não encontrados.</p></div>
+{{ else }}
 {{- $soc := index (where $igreja.sociedades "sigla" .Params.sigla) 0 -}}
+{{- if not $soc }}
+<div class="pagina-cabeca"><p class="fonte faltando">Sociedade não encontrada.</p></div>
+{{ else }}
 {{- $mensagens := where $igreja.pregacoes "grupo" .Params.sigla -}}
 <article class="pagina">
   <header class="pagina-cabeca">
@@ -48,16 +54,20 @@
       </div>
       <div class="bloco">
         <h2 class="bloco-titulo">Igreja</h2>
-        <p><a href="{{ "/igrejas/presbiteriana/" | relURL }}">{{ $igreja.nome }}</a></p>
+        <p><a href="{{ printf "/igrejas/%s/" .Params.igreja | relURL }}">{{ $igreja.nome }}</a></p>
       </div>
     </aside>
   </div>
 </article>
-{{ end }}
+{{ end }}{{ end }}{{ end }}
 
 {{ define "scripts" }}
+{{- with index site.Data.igrejas .Params.igreja }}
+{{- if where .pregacoes "grupo" $.Params.sigla }}
 {{- with resources.Get "js/pregacoes.js" }}
 {{ $js := . | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
 {{- end }}
 {{ end }}

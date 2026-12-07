@@ -24,6 +24,4 @@
     <rect x="-1" y="-25" width="2" height="10" fill="#c9a227"/>
     <rect x="-4" y="-22" width="8" height="2" fill="#c9a227"/>
   </g>
-  <!-- Texto "IGREJAS" abaixo do grid (opcional, para uso standalone) -->
-  <!-- Removido para manter compatibilidade com o brand system do tecnocivismo -->
 </svg>
