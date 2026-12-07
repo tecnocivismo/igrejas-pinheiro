@@ -1,10 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Igrejas de Pinheiro">
   <title>Igrejas de Pinheiro</title>
+  <!-- Fundo circular com a cor principal da marca -->
   <circle cx="32" cy="32" r="31" fill="#1c2b2e"/>
-  <path d="M21 45V32.5l11-6.5 11 6.5V45z" fill="#eceee8"/>
-  <path d="M19 33.6 32 24.5l13 9.1" fill="none" stroke="#eceee8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 24.5V17" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M28.7 20.2h6.6" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M28.5 45v-6.2a3.5 3.5 0 0 1 7 0V45z" fill="#2d5e46"/>
-  <path d="M15 49.5c5.5 1.8 9.5-1.8 17 0s11.5 1.8 17 0" fill="none" stroke="#5c8f74" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Cruz central estilizada - elemento unificador -->
+  <g fill="#c9a227">
+    <!-- Braço vertical da cruz -->
+    <path d="M31 14V28a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>
+    <!-- Braço horizontal da cruz -->
+    <path d="M18 29H14a2 2 0 0 1-2-2V25a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H34a2 2 0 0 0 0 4h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H34a2 2 0 0 0 0 4h16a2 2 0 0 1-2 2v4a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/>
+    <!-- Parte inferior da cruz vertical -->
+    <path d="M31 36V50a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V36a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>
+  </g>
+
+  <!-- Detalhe dourado no centro (interseção) -->
+  <rect x="29" y="29" width="6" height="6" fill="#f5d447" rx="1"/>
+
+  <!-- Pinheiro estilizado minimalista à direita - referência ao nome da cidade -->
+  <g fill="#5c8f74" transform="translate(42, 20)">
+    <path d="M5 0L0 8h10L5 0z"/>
+    <path d="M5 6L2 12h6L5 6z"/>
+    <path d="M5 11L1 16h8L5 11z"/>
+    <rect x="3.5" y="16" width="3" height="6" fill="#4a7560"/>
+  </g>
+
+  <!-- Pequeno ponto verde representando o mapa/localização -->
+  <circle cx="18" cy="46" r="3" fill="#5c8f74" opacity="0.8"/>
 </svg>
