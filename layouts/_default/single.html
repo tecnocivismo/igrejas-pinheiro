@@ -22,6 +22,84 @@
       <div class="prosa">
         {{ .Content }}
       </div>
+
+      {{ with .Params.cronograma }}
+      <section class="bloco-ficha" id="cronograma">
+        <h2 class="subtitulo">Cronograma</h2>
+        <dl class="cron">
+          {{ range . }}
+          <div><dt>{{ with .dia }}{{ . }}{{ else }}Outros encontros{{ end }}</dt><dd>{{ .item }}</dd></div>
+          {{ end }}
+        </dl>
+      </section>
+      {{ end }}
+
+      {{ with .Params.pregacoes }}
+      <section class="bloco-ficha" id="pregacoes">
+        <h2 class="subtitulo">Pregações</h2>
+        {{ range . }}
+        <details class="pregacao" id="{{ .slug }}"{{ if eq (index $.Params.pregacoes 0).slug .slug }} open{{ end }}>
+          <summary>
+            <span class="p-titulo">{{ .titulo }}</span>
+            <span class="p-tipo">{{ .tipo }}</span>
+            {{ with .data }}<span class="p-data">{{ dateFormat "02/01/2006" . }}</span>{{ end }}
+          </summary>
+          <p class="p-meta">{{ with .texto }}{{ . }}{{ end }}{{ with .pregador }}{{ if $.Params.pregacoes }} · {{ . }}{{ end }}{{ end }}</p>
+          <p class="p-acao"><button type="button" class="copiar" data-copy="{{ $.Permalink }}#{{ .slug }}">Copiar link desta mensagem</button></p>
+          <ol class="anotacoes">
+            {{ range .anotacoes }}
+            <li>{{ .texto }}
+              {{ with .subs }}
+              <ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
+              {{ end }}
+            </li>
+            {{ end }}
+          </ol>
+          {{ with .aplicacao }}<p class="p-aplic"><strong>Aplicação:</strong> {{ . }}</p>{{ end }}
+        </details>
+        {{ end }}
+      </section>
+      {{ end }}
+
+      {{ with .Params.sociedades }}
+      <section class="bloco-ficha" id="sociedades">
+        <h2 class="subtitulo">Sociedades</h2>
+        <ul class="socs">
+          {{ range . }}
+          <li><strong>{{ .sigla }}</strong> <span>{{ .nome }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+
+      {{ with .Params.liturgias }}
+      <section class="bloco-ficha" id="liturgias">
+        <h2 class="subtitulo">Liturgias</h2>
+        {{ range . }}
+        <details class="liturgia">
+          <summary>{{ .titulo }} <span class="soc-tag">{{ .sociedade }}</span></summary>
+          {{ with .nota }}<p class="nota">{{ . }}</p>{{ end }}
+          <ol>{{ range .itens }}<li>{{ . }}</li>{{ end }}</ol>
+        </details>
+        {{ end }}
+      </section>
+      {{ end }}
+
+      {{ with .Params.pastores }}
+      <section class="bloco-ficha" id="pastores">
+        <h2 class="subtitulo">Pastores</h2>
+        <div class="pastores">
+          {{ range . }}
+          <article class="pastor">
+            <b>{{ .nome }}</b>
+            <span>{{ .papel }}</span>
+            {{ with .obs }}<span>{{ . }}</span>{{ end }}
+          </article>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+
       {{ with .Params.linha_do_tempo }}
       <h2 class="subtitulo">Linha do tempo</h2>
       <ul class="linha-tempo">
@@ -57,6 +135,46 @@
           {{ with .Params.telefone }}<dt>Telefone</dt><dd>{{ . }}</dd>{{ end }}
         </dl>
       </div>
+
+      {{ with .Params.familia }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">Tradição</h2>
+        <p class="familia">{{ . }}</p>
+        {{ range $.Params.tracos }}<span class="chip">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.dia_de_guarda }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">Dia de guarda</h2>
+        {{ if eq . "sabado" }}
+        <p class="familia">Sábado</p>
+        <p class="fonte">Sabatistas: guardam o sábado.</p>
+        {{ else if eq . "dia-do-senhor" }}
+        <p class="familia">Dia do Senhor (domingo)</p>
+        <p class="fonte">A tradição reformada guarda o domingo como dia de descanso e culto, e não é sabatista.</p>
+        {{ else }}
+        <p class="familia">Nenhum dia de guarda</p>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.vinculo }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">Filiação</h2>
+        <p class="familia">{{ . }}</p>
+        {{ with $.Params.presbiterio }}<p class="fonte">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.redes }}
+      <div class="bloco">
+        <h2 class="bloco-titulo">Redes</h2>
+        <ul class="ramificacoes">
+          {{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .rotulo }}</a> <span>{{ .nome }}</span></li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
 
       {{ with .Params.origem }}
       <div class="bloco">
@@ -172,4 +290,13 @@
   </div>
 </article>
 {{- end -}}
+{{ end }}
+
+{{ define "scripts" }}
+{{- if .Params.pregacoes }}
+{{- with resources.Get "js/pregacoes.js" }}
+{{ $js := . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
 {{ end }}

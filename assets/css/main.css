@@ -120,3 +120,57 @@ button, input { font: inherit; }
   .mapa { height: 380px; }
   .wrap { padding: 0 18px; }
 }
+
+/* ficha: blocos de igreja (cronograma, pregações, sociedades, liturgias, pastores) */
+.bloco-ficha { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--ig-line); }
+.bloco-ficha .subtitulo { margin-bottom: 14px; }
+.cron { border: 1px solid var(--ig-line); background: var(--ig-card); }
+.cron > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 13px 16px; border-top: 1px solid var(--ig-line); font-size: 15px; }
+.cron > div:first-child { border-top: 0; }
+.cron dt { font-weight: 700; font-size: 14px; color: var(--ig-light); }
+.cron dd { margin: 0; }
+.pregacao { border: 1px solid var(--ig-line); background: var(--ig-card); margin-top: 8px; border-left: 4px solid var(--presb); }
+.pregacao summary { cursor: pointer; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; list-style: none; }
+.pregacao summary::-webkit-details-marker { display: none; }
+.pregacao summary::after { content: "+"; margin-left: auto; color: var(--ig-light); font-size: 20px; line-height: 1; }
+.pregacao[open] summary::after { content: "–"; }
+.p-titulo { font-family: Newsreader, Georgia, serif; font-size: 19px; font-weight: 600; }
+.p-tipo { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--presb); border: 1px solid var(--presb); padding: 1px 7px; }
+.p-data { color: var(--muted); font-size: 13px; }
+.p-meta { padding: 0 18px; color: var(--muted); font-size: 14px; }
+.p-acao { padding: 10px 18px 4px; }
+.copiar { background: transparent; color: var(--ig-light); border: 1px solid var(--ig-light); padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.copiar:hover { background: var(--ig-light); color: var(--ig-surface); }
+.anotacoes { padding: 8px 18px 6px 40px; font-size: 15px; }
+.anotacoes li { padding: 3px 0; }
+.anotacoes ol { list-style: lower-alpha; padding: 4px 0 2px 22px; color: var(--muted); font-size: 14px; }
+.p-aplic { padding: 6px 18px 16px; font-size: 14px; color: var(--muted); }
+.socs { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.socs li { background: var(--ig-card); border: 1px solid var(--ig-line); border-top: 3px solid var(--gold); padding: 12px 14px; font-size: 14px; }
+.socs strong { display: block; font-size: 16px; color: var(--text); }
+.socs span { color: var(--muted); font-size: 13px; }
+.liturgia { border: 1px solid var(--ig-line); background: var(--ig-card); margin-top: 8px; }
+.liturgia summary { cursor: pointer; padding: 13px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none; }
+.liturgia summary::-webkit-details-marker { display: none; }
+.liturgia summary::after { content: "+"; color: var(--ig-light); font-size: 20px; line-height: 1; }
+.liturgia[open] summary::after { content: "–"; }
+.liturgia ol { padding: 0 16px 14px 40px; color: var(--muted); font-size: 14px; }
+.liturgia .nota { padding: 0 16px 8px; color: var(--muted); font-size: 13px; }
+.soc-tag { font-size: 11px; font-weight: 700; border: 1px solid var(--gold); color: var(--gold); padding: 1px 7px; margin-left: 6px; }
+.pastores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pastor { background: var(--ig-card); border: 1px solid var(--ig-line); padding: 14px; }
+.pastor b { display: block; font-size: 15px; }
+.pastor span { color: var(--muted); font-size: 13px; display: block; }
+.familia { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.chip { display: inline-block; font-size: 12px; padding: 3px 9px; border: 1px solid var(--ig-line); color: var(--muted); margin: 0 6px 6px 0; }
+
+/* mensagem do dia, na home */
+.mensagem-dia { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 32px 0; border-bottom: 1px solid var(--ig-line); border-left: 5px solid var(--presb); padding-left: 24px; margin-top: 0; }
+.mensagem-dia h2 { font-family: Newsreader, Georgia, serif; font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin: 4px 0 6px; }
+.mensagem-dia .mensagem-meta { color: var(--muted); font-size: 15px; }
+.mensagem-dia .olho { color: var(--presb); }
+
+@media (max-width: 860px) {
+  .socs, .pastores { grid-template-columns: 1fr; }
+  .cron > div { grid-template-columns: 1fr; gap: 4px; }
+}
