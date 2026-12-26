@@ -12,7 +12,6 @@ coords:
   lng: -45.0792909
 precisao: "exata"
 status: "publicada"
-atualizado: "novembro de 2026"
 resumo: "A primeira igreja presbiteriana da Baixada Maranhense começou em 1991, numa casa no centro, com uma família missionária e pouco mais que a promessa de pregar."
 foto: "/images/presbiteriana.webp"
 foto_credito: "Fachada do templo, na Avenida Presidente Dutra."
@@ -62,16 +61,6 @@ tracos:
   - "Presbiteriana (IPB)"
 dia_de_guarda: "dia-do-senhor"
 presbiterio: "Presbitério Centro Oeste do Maranhão (PCMA)"
-pastores:
-  - nome: "Rev. Francisco Vaz"
-    papel: "Pastor, eleito em 2018"
-    obs: "Membro mais antigo da comunidade"
-  - nome: "Rev. Raimundo Nonato Ribeiro Gomes"
-    papel: "Missionário fundador, 1991"
-    obs: ""
-  - nome: "Pastor ordenado em 2016"
-    papel: "Filho da própria igreja"
-    obs: ""
 redes:
   - nome: "Instagram"
     rotulo: "@presbiterianapinheiro"
@@ -98,7 +87,6 @@ Com o que juntou em ofertas e doações, a igreja comprou um terreno onde havia 
 
 Em 1999, a congregação foi organizada como igreja: passou a ter consistório próprio e a caminhar sem depender diretamente da junta de missões. Dali em diante vieram as reformas, o crescimento dos ministérios — mocidade, louvor, escola dominical, ação social — e a formação de uma geração que hoje está espalhada pelo Brasil.
 
-## O trabalho hoje
+## Memória da comunidade
 
-A igreja é conduzida pelo reverendo Francisco Vaz, membro mais antigo da comunidade, e segue na Avenida Presidente Dutra. Ao completar 31 anos, reuniu dezenas de depoimentos de quem passou por seus bancos: gente que se converteu ali, que aprendeu a pregar ali, que saiu e voltou. Muitos repetem a mesma frase — a de que esta igreja continua sendo a sua casa.
-
+Ao completar 31 anos, em 2022, a igreja reuniu depoimentos de membros, filhos e pastores. O documentário registra a história da comunidade e serve de fonte para esta ficha.

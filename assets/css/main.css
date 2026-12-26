@@ -202,31 +202,12 @@ button, input { font: inherit; }
 .cron dt { font-size: 13px; font-weight: 700; color: var(--ig-light); }
 .cron dd { margin: 0; }
 
-/* pregações */
-.pregacao { border: 1px solid var(--ig-line); border-left: 3px solid var(--presb); background: var(--ig-card); margin-top: 10px; }
-.pregacao summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 16px 20px; }
-.pregacao summary::-webkit-details-marker { display: none; }
-.pregacao summary::after { content: "+"; margin-left: auto; font-size: 20px; line-height: 1; color: var(--ig-light); }
-.pregacao[open] summary::after { content: "–"; }
-.p-titulo { font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 600; }
-.p-tipo { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--presb); border: 1px solid var(--presb); padding: 2px 7px; }
-.p-data { font-size: 13px; color: var(--muted); }
-.p-meta { padding: 0 20px; font-size: 14px; color: var(--muted); }
-.p-acao { padding: 12px 20px 4px; }
-.copiar { background: transparent; color: var(--ig-light); border: 1px solid var(--ig-light); padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.copiar:hover { background: var(--ig-light); color: var(--ig-surface); }
-.anotacoes { padding: 10px 20px 4px 40px; font-size: 15px; }
-.anotacoes > li { padding: 4px 0; }
-.anotacoes ol { list-style: lower-alpha; padding: 4px 0 4px 20px; color: var(--muted); font-size: 14px; }
-.p-aplic { padding: 8px 20px 18px; font-size: 14px; color: var(--muted); }
-
-/* culto público, sociedades e liturgias */
+/* sociedades */
 .subsub { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ig-light); margin: 36px 0 14px; }
 .socs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .soc { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--ig-card); border: 1px solid var(--ig-line); border-top: 3px solid var(--gold); }
 .soc:hover { text-decoration: none; background: #223029; }
 .soc b { font-size: 16px; }
-.soc em { font-style: normal; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ig-light); }
 .soc.passivo { cursor: default; }
 .soc.passivo:hover { background: var(--ig-card); }
 .soc span { font-size: 13px; color: var(--muted); }
@@ -238,20 +219,7 @@ button, input { font: inherit; }
 .entrar span { font-size: 14px; color: var(--muted); }
 .botao { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid var(--ig-light); background: var(--ig-light); color: var(--ig-surface); font-size: 14px; font-weight: 700; }
 .botao:hover { text-decoration: none; }
-.liturgia { border: 1px solid var(--ig-line); background: var(--ig-card); margin-top: 10px; }
-.liturgia summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; font-weight: 700; }
-.liturgia summary::-webkit-details-marker { display: none; }
-.liturgia summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--ig-light); }
-.liturgia[open] summary::after { content: "–"; }
-.liturgia .nota { padding: 0 20px; font-size: 13px; margin-top: 2px; }
-.liturgia .passos { padding: 10px 20px 18px 44px; font-size: 14px; color: var(--muted); }
-.liturgia .passos li { padding: 3px 0; }
-.passos { list-style: decimal; }
 .soc-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 3px 8px; }
-.pastores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.pastor { background: var(--ig-card); border: 1px solid var(--ig-line); padding: 16px 18px; }
-.pastor b { display: block; font-size: 15px; }
-.pastor span { display: block; font-size: 13px; color: var(--muted); }
 
 /* árvore de origem (home e lista) */
 .arvore-secao { margin-top: 56px; }
@@ -263,10 +231,8 @@ button, input { font: inherit; }
   .corpo { grid-template-columns: 1fr; gap: 48px; padding-top: 32px; }
   .lateral { position: static; }
   .pagina-cabeca { padding: 40px 0 32px; }
-  .socs, .pastores { grid-template-columns: 1fr; }
+  .socs { grid-template-columns: 1fr; }
   .cron > div { grid-template-columns: 1fr; gap: 4px; }
   .dados { grid-template-columns: 96px minmax(0, 1fr); }
 }
-.cron .hora { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--ig-line); padding: 1px 8px; white-space: nowrap; }
-
 .principal > .bloco-ficha:first-child { margin-top: 0; padding-top: 0; border-top: 0; }

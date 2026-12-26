@@ -28,27 +28,12 @@
 
       {{ with .cronograma }}
       <section class="bloco-ficha" id="cronograma">
-        <h2 class="subtitulo">Cronograma</h2>
+        <h2 class="subtitulo">Dias regulares</h2>
         <dl class="cron">
           {{ range . }}
-          <div><dt>{{ .dia }}</dt><dd>{{ .item }}{{ with .horario }} <span class="hora">{{ . }}</span>{{ end }}</dd></div>
+          <div><dt>{{ .dia }}</dt><dd>{{ .item }}</dd></div>
           {{ end }}
         </dl>
-      </section>
-      {{ end }}
-
-      {{ with .culto_publico }}
-      <section class="bloco-ficha" id="culto-publico">
-        <h2 class="subtitulo">Culto público</h2>
-        {{ with $d.hinario }}<p class="nota">Hinário: {{ .nome }} ({{ .sigla }})</p>{{ end }}
-        <details class="liturgia" open>
-          <summary>Liturgia</summary>
-          <ol class="passos">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
-        </details>
-        {{ with where $d.pregacoes "grupo" "culto-publico" }}
-        <h3 class="subsub">Mensagens</h3>
-        {{ range $i, $p := . }}{{ partial "pregacao.html" (dict "p" $p "pagina" $.Permalink "open" (eq $i 0)) }}{{ end }}
-        {{ end }}
       </section>
       {{ end }}
 
@@ -56,33 +41,14 @@
       <section class="bloco-ficha" id="sociedades">
         <h2 class="subtitulo">Sociedades</h2>
         <div class="socs">
-          {{ range . }}{{ $s := . }}
-          {{ with site.GetPage (printf "/sociedades/%s" (lower $s.sigla)) }}
-          <a class="soc" href="{{ .RelPermalink }}"><b>{{ $s.sigla }}</b><span>{{ $s.nome }}</span><em>Entrar →</em></a>
-          {{ else }}
-          <div class="soc passivo"><b>{{ $s.sigla }}</b><span>{{ $s.nome }}</span></div>
-          {{ end }}
+          {{ range . }}
+          <div class="soc passivo"><b>{{ .sigla }}</b><span>{{ .nome }}</span></div>
           {{ end }}
         </div>
       </section>
       {{ end }}
 
       {{- end }}
-
-      {{ with .Params.pastores }}
-      <section class="bloco-ficha" id="pastores">
-        <h2 class="subtitulo">Pastores</h2>
-        <div class="pastores">
-          {{ range . }}
-          <article class="pastor">
-            <b>{{ .nome }}</b>
-            <span>{{ .papel }}</span>
-            {{ with .obs }}<span>{{ . }}</span>{{ end }}
-          </article>
-          {{ end }}
-        </div>
-      </section>
-      {{ end }}
 
       {{ with .Params.linha_do_tempo }}
       <h2 class="subtitulo">Linha do tempo</h2>
@@ -274,16 +240,4 @@
   </div>
 </article>
 {{- end -}}
-{{ end }}
-
-{{ define "scripts" }}
-{{- $d := index site.Data.igrejas .File.ContentBaseName -}}
-{{- with $d }}
-{{- if .pregacoes }}
-{{- with resources.Get "js/pregacoes.js" }}
-{{ $js := . | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-{{- end }}
-{{- end }}
-{{- end }}
 {{ end }}

@@ -156,9 +156,10 @@ Além dos campos acima, a ficha aceita blocos que aparecem só quando preenchido
 - `familia` e `tracos`: tradição (ex.: `"Reformada"`, com `tracos: ["Presbiteriana (IPB)"]`).
 - `dia_de_guarda`: `"sabado"`, `"dia-do-senhor"` ou `"nenhum"`. Sabatista é quem guarda o sábado.
 - `presbiterio`: nome do presbitério, para igrejas presbiterianas.
-- `cronograma`, `sociedades`, `pastores`, `redes`: listas simples (veja `content/igrejas/presbiteriana.md`).
-- `pregacoes`: cada mensagem tem `slug` (vira a âncora do link), `data` (formato `AAAA-MM-DD`), `titulo`, `texto`, `tipo` (ex.: `"Culto público"` ou `"UMP"`), `pregador` e `anotacoes`, com subitens em `subs`. A primeira da lista é a **mensagem do dia**, em destaque na home.
-- `liturgias`: cada uma tem `titulo`, `sociedade` e `itens`, e pode ter `nota`.
+- `cronograma`: use apenas os dias regulares de culto ou estudo que devam permanecer no perfil público; não inclua horários ou programação variável.
+- `sociedades` e `redes`: listas de nomes e canais institucionais estáveis, como no perfil da Presbiteriana de Pinheiro.
+
+O site público mantém fatos institucionais duráveis, história e divisões internas. Não publique aqui liturgias, anotações de sermões, mensagens datadas ou programações que mudam, como a agenda da UMP. Esses materiais pertencem a ferramentas privadas de gestão.
 
 ### Projetos sociais
 
@@ -221,6 +222,7 @@ Envie a foto para `static/images/`, de preferência na largura de 1200 px, com o
 - **Nada de história inventada.** Campo sem informação fica visivelmente vazio.
 - **A igreja tem a palavra final** sobre a própria história.
 - **Fonte à vista.** Toda ficha lista o que foi usado, para que qualquer pessoa possa conferir e contestar.
+- **Informação durável.** Perfis públicos podem registrar divisões internas e dias regulares de culto, mas não programação variável, liturgias ou anotações de sermões.
 - **Sem hierarquia entre igrejas.** O acervo registra, não ranqueia.
 - **Independência.** O projeto não tem vínculo com denominação, convenção ou igreja alguma, e não recebe dinheiro de ninguém.
 
