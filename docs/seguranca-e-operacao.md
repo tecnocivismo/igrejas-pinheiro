@@ -4,7 +4,7 @@
 
 O site é compilado por Hugo. `mise.toml` fixa a versão `0.170.1`; `build.sh` executa `hugo --minify --gc` e grava os artefatos em `public/`.
 
-O Cloudflare Pages deve publicar `public/`. O build copia `static/_headers` para `public/_headers`. A configuração local em `wrangler.toml` informa o diretório de saída, mas este clone não contém workflow GitHub Actions. A integração e a configuração efetiva do deploy não foram verificadas. Não use um `git push` como prova de publicação.
+O Cloudflare Pages publica `public/`. O build copia `static/_headers` para `public/_headers`. O workflow `.github/workflows/quality.yml` compila com Hugo Extended 0.170.1 e executa as suítes Node em pushes e pull requests. O workflow é validação de qualidade, não deploy. Confira separadamente o status da publicação no Pages após uma integração à `main`.
 
 Depois do build, execute:
 
@@ -13,7 +13,7 @@ node --test tests/security.test.cjs
 node --test tests/site.test.cjs
 ```
 
-Os testes simulam Leaflet e verificam renderização segura de popup/tooltip, destinos locais, sitemap, metadados acessíveis, presença de `_headers` e suporte CSS à preferência por movimento reduzido. Na validação de 30/12/2026, o build local gerou 16 páginas com Hugo `0.154.5+extended`; as duas suítes passaram com 9/9 testes.
+Os testes simulam Leaflet e verificam renderização segura de popup/tooltip, destinos locais, sitemap, metadados acessíveis, presença de `_headers`, suporte CSS à preferência por movimento reduzido e title/main/H1 da home gerada. Na validação local registrada em 30/12/2026, o build gerou 16 páginas com Hugo `0.154.5+extended`; as suítes passaram. O workflow usa a versão Hugo fixada pelo projeto (`0.170.1`).
 
 Na validação local de 30/12/2026, o ambiente tinha Hugo `0.154.5+extended`, embora `mise.toml` fixe `0.170.1`. O build passou com a versão disponível; a versão fixada não foi instalada nem testada nesta etapa. Não foi feito teste em navegador real, viewport móvel ou leitor de tela.
 
@@ -43,4 +43,4 @@ O JavaScript recebe metadados de front matter já renderizados pelo Hugo. A list
 
 ## Validação externa
 
-Esta remediação é local. Não houve publicação, push, acesso autenticado ao Cloudflare nem mudança em configurações de produção. O estado dos cabeçalhos publicados e do workflow de deploy permanece fora do escopo desta validação.
+O workflow novo valida build e testes, mas não substitui a verificação HTTP dos cabeçalhos efetivamente enviados pelo Cloudflare. Nenhum dado D1/R2 ou configuração de produção é alterado pelos testes locais/CI; confira separadamente o deployment de Pages após o push.

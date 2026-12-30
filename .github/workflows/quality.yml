@@ -1,0 +1,24 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, remediation/tecnocivismo-audit]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.170.1'
+          extended: true
+      - run: sh build.sh
+      - run: node --test tests/security.test.cjs tests/site.test.cjs

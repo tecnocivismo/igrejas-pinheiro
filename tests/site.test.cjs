@@ -40,3 +40,15 @@ test('CSS respeita a preferência do sistema por movimento reduzido', () => {
   assert.match(css, /animation-duration\s*:\s*0\.01ms\s*!important/);
   assert.match(css, /transition-duration\s*:\s*0\.01ms\s*!important/);
 });
+
+test('home compilada tem title, main e H1 únicos', () => {
+  const home = publicFile('index.html');
+  const titles = [...home.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
+  const mains = [...home.matchAll(/<main\b/gi)];
+  const headings = [...home.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(titles.length, 1);
+  assert.ok(titles[0][1].trim());
+  assert.equal(mains.length, 1);
+  assert.equal(headings.length, 1);
+  assert.ok(headings[0][1].trim());
+});
