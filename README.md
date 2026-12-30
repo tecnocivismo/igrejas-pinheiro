@@ -24,7 +24,7 @@ Um acervo aberto das igrejas evangélicas de **Pinheiro, Maranhão** — a maior
 
 Para cada igreja, o site reúne quatro coisas: **onde ela fica** (num mapa de verdade, com coordenadas), **de onde veio** (a história contada por quem viveu), **o que declara crer** e **como se organiza**. Cada informação traz a fonte de onde saiu. Quando um dado não foi confirmado, a ficha diz isso em vez de preencher com suposição.
 
-O site é feito em [Hugo](https://gohugo.io): 100% estático, sem banco de dados, sem back-end, sem rastreamento. Um `git push` na `main` dispara o build no GitHub Actions e publica em [igrejas.tecnocivismo.com.br](https://igrejas.tecnocivismo.com.br).
+O site é feito em [Hugo](https://gohugo.io): a saída é estática e não usa banco de dados nem back-end. Este repositório não contém workflow do GitHub Actions. A integração de publicação do Cloudflare Pages não foi verificada aqui; não presuma que um `git push` publique o site.
 
 <div align="center">
   <img src="static/images/presbiteriana.webp" alt="Fachada da Igreja Presbiteriana de Pinheiro" width="380">
@@ -50,23 +50,26 @@ E há a outra metade do bem feito na cidade: **Graça comum em ação**, a parte
 
 ## Como rodar na sua máquina
 
-Precisa apenas do [Hugo](https://gohugo.io/installation/) (versão estendida não é obrigatória) e do Git.
+O projeto fixa Hugo `0.170.1` em `mise.toml`. Instale essa versão com [mise](https://mise.jdx.dev) ou disponibilize-a no `PATH`. Node.js é necessário apenas para os testes.
 
 ```bash
 git clone https://github.com/tecnocivismo/igrejas-pinheiro.git
 cd igrejas-pinheiro
-hugo server
+mise install
+mise exec -- hugo server
 ```
 
 Abra <http://localhost:1313/>. O servidor recarrega sozinho a cada arquivo salvo.
 
-Para gerar o site final:
+Para gerar o site final e executar as verificações locais:
 
 ```bash
-hugo --minify        # saída em public/
+mise exec -- ./build.sh
+node --test tests/security.test.cjs
+node --test tests/site.test.cjs
 ```
 
-O repositório inclui um [`mise.toml`](mise.toml) — se você usa [mise](https://mise.jdx.dev), o `mise install` já instala a versão certa do Hugo.
+`build.sh` executa `hugo --minify --gc` e grava a saída em `public/`. Rode `tests/site.test.cjs` depois do build. O script também copia `static/_headers` para `public/_headers`.
 
 ## Estrutura do projeto
 
@@ -94,6 +97,8 @@ igrejas-pinheiro/
 ├── assets/
 │   ├── css/main.css          # todo o CSS, sem framework
 │   └── js/mapa.js            # Leaflet + OpenStreetMap e filtros
+├── docs/                     # operação, cabeçalhos e limites de validação
+├── tests/                    # regressões Node.js e verificações do build
 └── static/
     ├── images/               # fotos das igrejas + og.png (prévia social 1200×630)
     ├── logo.svg
@@ -101,7 +106,9 @@ igrejas-pinheiro/
     └── CNAME                 # igrejas.tecnocivismo.com.br
 ```
 
-Não há tema externo, nem Node, nem bundler: o CSS e o JS passam pelo pipeline de assets do Hugo (minificação + fingerprint) e viram arquivos estáticos.
+Não há tema externo nem bundler. Node.js é usado somente para as regressões. O CSS e o JavaScript passam pelo pipeline de assets do Hugo (minificação + fingerprint).
+
+O build local valida a presença dos cabeçalhos na raiz e exclui as taxonomias padrão vazias do sitemap. Isso confirma os artefatos gerados, não os cabeçalhos nem as rotas do site publicado. Consulte [segurança e operação](docs/seguranca-e-operacao.md) antes de alterar CSP ou publicação.
 
 ## Como contribuir com uma ficha
 
@@ -152,6 +159,8 @@ Depois disso:
 ### Campos opcionais da ficha
 
 Além dos campos acima, a ficha aceita blocos que aparecem só quando preenchidos. Igreja sem o dado simplesmente não mostra o bloco: não há campo vazio nem texto de lacuna.
+
+`fonte` é texto simples, sem HTML. Para fontes clicáveis, use `fontes` como lista com `rotulo` e `url` em cada item. O template escapa os rótulos e o Hugo valida o contexto do endereço.
 
 - `familia` e `tracos`: tradição (ex.: `"Reformada"`, com `tracos: ["Presbiteriana (IPB)"]`).
 - `dia_de_guarda`: `"sabado"`, `"dia-do-senhor"` ou `"nenhum"`. Sabatista é quem guarda o sábado.
@@ -232,10 +241,10 @@ Envie a foto para `static/images/`, de preferência na largura de 1200 px, com o
 | --- | --- | --- |
 | Gerador | [Hugo](https://gohugo.io) | Um binário, build em milissegundos, saída 100% estática |
 | Mapa | [Leaflet](https://leafletjs.com) + [OpenStreetMap](https://www.openstreetmap.org/copyright) | Sem chave de API, sem custo, dados abertos |
-| Fontes | [Newsreader](https://fonts.google.com/specimen/Newsreader) e [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) | Leitura longa e acessibilidade |
+| Fonte tipográfica | [Inter](https://fonts.google.com/specimen/Inter), servida pelo Google Fonts | A pilha inclui fontes de sistema como fallback |
 | CSS | escrito à mão | Sem framework, sem dependência para quebrar |
 
-Sem cookies, sem analytics, sem JavaScript de terceiros além do mapa.
+O repositório não inclui cookies nem analytics. O navegador solicita a folha de estilos do Google Fonts e os tiles do OpenStreetMap; esses provedores recebem as requisições normais do navegador. O mapa também carrega Leaflet de `unpkg.com`.
 
 ## Licença
 

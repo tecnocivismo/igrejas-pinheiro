@@ -3,12 +3,15 @@ locale = "pt-BR"
 defaultContentLanguage = "pt"
 title = "Igrejas de Pinheiro"
 enableRobotsTXT = true
+# O projeto não usa categorias/tags; não gerar páginas vazias de taxonomia.
+disableKinds = ["taxonomy", "term"]
 
 [params]
   slogan = "Documentando a história do Evangelho em Pinheiro, no Maranhão, através das igrejas (e projetos) locais."
   descricao = "Mapa, história, doutrina e organização das igrejas evangélicas de Pinheiro, Maranhão."
   github = "https://github.com/tecnocivismo/igrejas-pinheiro"
   instagram = "https://instagram.com/presbiterianapinheiro"
+  portal = "https://tecnocivismo.com.br/"
 
 [markup.goldmark.renderer]
   unsafe = false

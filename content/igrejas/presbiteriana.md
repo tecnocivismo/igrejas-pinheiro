@@ -17,7 +17,12 @@ foto: "/images/presbiteriana.webp"
 foto_credito: "Fachada do templo, na Avenida Presidente Dutra."
 instagram: "presbiterianapinheiro"
 descricao: "História da Igreja Presbiteriana de Pinheiro (MA): chegada dos missionários em 1991, os primeiros lugares de culto, a construção do templo e a organização como igreja."
-fonte: 'Documentário dos 31 anos da igreja, com depoimentos de membros e pastores (<a href="https://www.youtube.com/watch?v=bQR_LhKQ_Rw" rel="noopener">YouTube</a>); perfil <a href="https://instagram.com/presbiterianapinheiro" rel="noopener">@presbiterianapinheiro</a>.'
+fonte: "Documentário dos 31 anos da igreja, com depoimentos de membros e pastores; perfil @presbiterianapinheiro."
+fontes:
+  - rotulo: "Documentário dos 31 anos da igreja no YouTube"
+    url: "https://www.youtube.com/watch?v=bQR_LhKQ_Rw"
+  - rotulo: "Perfil @presbiterianapinheiro no Instagram"
+    url: "https://instagram.com/presbiterianapinheiro"
 origem:
   nome: "Missão da Igreja Presbiteriana do Brasil na Baixada Maranhense"
   nota: "A igreja nasceu como congregação ligada à junta de missões e só em 1999 foi organizada como igreja."

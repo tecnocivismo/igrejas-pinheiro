@@ -13,9 +13,10 @@
   var verTodas = document.getElementById("ver-todas");
 
   if (typeof L === "undefined") {
-    elMapa.innerHTML =
-      '<p class="mapa-semjs">Não foi possível carregar o mapa agora. ' +
-      "Os endereços de cada igreja estão na lista e nas fichas.</p>";
+    var mensagem = document.createElement("p");
+    mensagem.className = "mapa-semjs";
+    mensagem.textContent = "Não foi possível carregar o mapa agora. Os endereços de cada igreja estão na lista e nas fichas.";
+    elMapa.replaceChildren(mensagem);
     return;
   }
 
@@ -38,6 +39,44 @@
   var pontos = [];
   var ultimoZoomRotulo = 0;
 
+  function hrefInterno(valor) {
+    if (typeof valor !== "string" || valor.charAt(0) !== "/" || valor.slice(0, 2) === "//" || /[\\\\\u0000-\u0020]/.test(valor)) return null;
+    try {
+      var destino = new URL(valor, window.location.origin);
+      if (destino.origin !== window.location.origin) return null;
+      return destino.pathname + destino.search + destino.hash;
+    } catch (erro) {
+      return null;
+    }
+  }
+
+  function criarPopup(nome, sub, href) {
+    var popup = document.createElement("div");
+    var titulo = document.createElement("strong");
+    titulo.textContent = nome;
+    popup.appendChild(titulo);
+
+    if (sub.trim()) {
+      var descricao = document.createElement("span");
+      descricao.className = "pop-sub";
+      descricao.textContent = sub.trim();
+      popup.appendChild(descricao);
+    }
+
+    if (href) {
+      var link = document.createElement("a");
+      link.href = href;
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir ficha →";
+      popup.appendChild(link);
+    } else {
+      var indisponivel = document.createElement("span");
+      indisponivel.textContent = "Ficha indisponível";
+      popup.appendChild(indisponivel);
+    }
+    return popup;
+  }
+
   itens.forEach(function (item) {
     var lat = parseFloat(item.dataset.lat);
     var lng = parseFloat(item.dataset.lng);
@@ -47,7 +86,7 @@
     var nome = item.querySelector(".nome").textContent.trim();
     var rotulo = (item.dataset.rotulo || "").trim() || nome;
     var sub = (item.querySelector(".sub") || {}).textContent || "";
-    var href = item.getAttribute("href");
+    var href = hrefInterno(item.getAttribute("href"));
     var tipo = item.dataset.tipo;
     var projeto = tipo === "projeto" || tipo === "graca";
     var classePino = tipo === "graca" ? " pino-graca" : projeto ? " pino-projeto" : "";
@@ -71,7 +110,9 @@
     var pino = marcador.getElement().querySelector(".pino");
     if (pino) pino.style.setProperty("--c", cor);
 
-    marcador.bindTooltip(rotulo, {
+    var conteudoRotulo = document.createElement("span");
+    conteudoRotulo.textContent = rotulo;
+    marcador.bindTooltip(conteudoRotulo, {
       permanent: true,
       direction: "right",
       offset: [12, 0],
@@ -79,11 +120,7 @@
       opacity: 1
     });
 
-    marcador.bindPopup(
-      "<strong>" + nome + "</strong>" +
-      (sub.trim() ? '<span class="pop-sub">' + sub.trim() + "</span>" : "") +
-      '<a href="' + href + '">Abrir ficha →</a>'
-    );
+    marcador.bindPopup(criarPopup(nome, sub, href));
 
     marcador.on("click", function () { destacar(item, false); });
     item.addEventListener("mouseenter", function () { destacar(item, false); });

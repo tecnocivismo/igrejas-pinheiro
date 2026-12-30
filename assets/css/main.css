@@ -236,3 +236,13 @@ button, input { font: inherit; }
   .dados { grid-template-columns: 96px minmax(0, 1fr); }
 }
 .principal > .bloco-ficha:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

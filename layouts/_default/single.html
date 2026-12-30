@@ -167,7 +167,11 @@
 
       <div class="bloco">
         <h2 class="bloco-titulo">Fontes desta ficha</h2>
-        {{ with .Params.fonte }}<p class="fonte">{{ . | safeHTML }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
+        {{ with .Params.fontes }}
+        <ul class="ramificacoes">
+          {{ range . }}<li><a href="{{ .url }}" rel="noopener noreferrer">{{ .rotulo }}</a></li>{{ end }}
+        </ul>
+        {{ else with .Params.fonte }}<p class="fonte">{{ . }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
         <p class="fonte-cta">Algo incorreto ou faltando? <a href="{{ site.Params.github }}/issues/new" rel="noopener">Contribua</a>.</p>
       </div>
     </aside>
@@ -223,7 +227,11 @@
       </div>
       <div class="bloco">
         <h2 class="bloco-titulo">Fontes</h2>
-        {{ with .Params.fonte }}<p class="fonte">{{ . | safeHTML }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
+        {{ with .Params.fontes }}
+        <ul class="ramificacoes">
+          {{ range . }}<li><a href="{{ .url }}" rel="noopener noreferrer">{{ .rotulo }}</a></li>{{ end }}
+        </ul>
+        {{ else with .Params.fonte }}<p class="fonte">{{ . }}</p>{{ else }}<p class="fonte faltando">Nenhuma fonte registrada ainda.</p>{{ end }}
         <p class="fonte-cta">Algo incorreto ou faltando? <a href="{{ site.Params.github }}/issues/new" rel="noopener">Contribua</a>.</p>
       </div>
     </aside>
