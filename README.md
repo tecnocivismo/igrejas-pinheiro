@@ -10,7 +10,6 @@
 [![Site estático](https://img.shields.io/badge/site-100%25%20est%C3%A1tico-2d5e46)](https://igrejas.tecnocivismo.com.br)
 [![Licença do conteúdo](https://img.shields.io/badge/conte%C3%BAdo-CC%20BY--SA%204.0-1c2b2e)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
 [![Licença do código](https://img.shields.io/badge/c%C3%B3digo-MIT-7a3e6b)](LICENSE)
-[![Contribuições](https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-a24d2b)](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new)
 
 [**Ver o site**](https://igrejas.tecnocivismo.com.br) · [Fichas](https://igrejas.tecnocivismo.com.br/igrejas/) · [Sobre o projeto](https://igrejas.tecnocivismo.com.br/sobre/)
 
@@ -20,99 +19,35 @@
 
 ## O que é isto
 
-Um acervo aberto das igrejas evangélicas de **Pinheiro, Maranhão** — a maior cidade da Baixada Maranhense.
+Um acervo aberto das igrejas evangélicas de **Pinheiro, Maranhão**. Para cada igreja, o site reúne **onde ela fica** (mapa com coordenadas), **de onde veio** (a história contada por quem viveu), **o que declara crer** e **como se organiza**, sempre com a fonte. Quando um dado não foi confirmado, a ficha diz isso em vez de preencher com suposição.
 
-Para cada igreja, o site reúne quatro coisas: **onde ela fica** (num mapa de verdade, com coordenadas), **de onde veio** (a história contada por quem viveu), **o que declara crer** e **como se organiza**. Cada informação traz a fonte de onde saiu. Quando um dado não foi confirmado, a ficha diz isso em vez de preencher com suposição.
+Também entram projetos sociais (`content/projetos/`, com ou sem vínculo com uma igreja) e projetos sem vínculo confessional, em **Graça comum em ação** (`content/graca-comum/`).
 
-O site é feito em [Hugo](https://gohugo.io): a saída é estática e não usa banco de dados nem back-end. Este repositório não contém workflow do GitHub Actions. A integração de publicação do Cloudflare Pages não foi verificada aqui; não presuma que um `git push` publique o site.
+## Fichas publicadas até agora
 
-<div align="center">
-  <img src="static/images/presbiteriana.webp" alt="Fachada da Igreja Presbiteriana de Pinheiro" width="380">
-  <br>
-  <sub>Igreja Presbiteriana de Pinheiro, na Avenida Presidente Dutra — primeira ficha publicada do acervo.</sub>
-</div>
+- Igreja Presbiteriana de Pinheiro (Centro) — história completa
+- Primeira Igreja Batista de Pinheiro (Centro)
+- Catedral das Assembleias de Deus Missão — Ministério de Pinheiro (Centro)
+- Igreja Adventista do Sétimo Dia — Central (Centro)
+- Igreja Adventista do Sétimo Dia — Floresta (Floresta)
 
-## O que já tem no mapa
+As quatro últimas têm endereço e coordenadas conferidos em mapas públicos; falta a história.
 
-| Igreja | Denominação | Bairro | Ficha |
-| --- | --- | --- | :---: |
-| Igreja Presbiteriana de Pinheiro | Presbiteriana (IPB) | Centro | ✅ história completa |
-| Primeira Igreja Batista de Pinheiro | Batista | Centro | 📝 aberta para contribuições |
-| Catedral das Assembleias de Deus Missão — Ministério de Pinheiro | Assembleia de Deus | Centro | 📝 aberta para contribuições |
-| Igreja Adventista do Sétimo Dia — Central | Adventista | Centro | 📝 aberta para contribuições |
-| Igreja Adventista do Sétimo Dia — Floresta | Adventista | Floresta | 📝 aberta para contribuições |
+## Rodar, testar e publicar
 
-A ficha da igreja presbiteriana foi escrita a partir do [documentário dos 31 anos da igreja](https://www.youtube.com/watch?v=bQR_LhKQ_Rw), com depoimentos de membros, filhos de membros e pastores. As demais estão mapeadas com endereço e coordenadas conferidos em mapas públicos: falta a história, e é aí que você entra.
-
-**Projetos sociais** também entram no acervo e no mapa — escolinha de futebol, reforço escolar, distribuição de alimentos, curso profissionalizante —, com ou sem vínculo com uma igreja. Ainda não há nenhum cadastrado.
-
-E há a outra metade do bem feito na cidade: **Graça comum em ação**, a parte do acervo para projetos que **não são cristãos nem ligados a igreja** — escolinha, reforço, mutirão, curso. A tradição reformada chama de graça comum a bondade de Deus que sustenta e faz florescer a vida de todos, crentes ou não; esses projetos entram registrados como são, sem serem apresentados como obra cristã. Também ainda não há nenhum cadastrado.
-
-## Como rodar na sua máquina
-
-O projeto fixa Hugo `0.170.1` em `mise.toml`. Instale essa versão com [mise](https://mise.jdx.dev) ou disponibilize-a no `PATH`. Node.js é necessário apenas para os testes.
+O projeto fixa Hugo `0.170.1` em `mise.toml`; Node.js é usado só nos testes.
 
 ```bash
-git clone https://github.com/tecnocivismo/igrejas-pinheiro.git
-cd igrejas-pinheiro
 mise install
-mise exec -- hugo server
+mise exec -- hugo server     # http://localhost:1313/
+mise exec -- ./build.sh      # gera public/
 ```
 
-Abra <http://localhost:1313/>. O servidor recarrega sozinho a cada arquivo salvo.
-
-Para gerar o site final e executar as verificações locais:
-
-```bash
-mise exec -- ./build.sh
-node --test tests/security.test.cjs
-node --test tests/site.test.cjs
-```
-
-`build.sh` executa `hugo --minify --gc` e grava a saída em `public/`. Rode `tests/site.test.cjs` depois do build. O script também copia `static/_headers` para `public/_headers`.
-
-## Estrutura do projeto
-
-```text
-igrejas-pinheiro/
-├── hugo.toml                 # configuração do site (título, slogan, links)
-├── content/
-│   ├── sobre.md              # página "Sobre o projeto"
-│   ├── igrejas/
-│   │   ├── _index.md         # texto de abertura da lista de fichas
-│   │   ├── presbiteriana.md  # uma ficha = um arquivo Markdown
-│   │   ├── primeira-batista.md
-│   │   └── assembleia-de-deus-missao.md
-│   ├── projetos/
-│   │   └── _index.md         # projetos sociais (igreja com ou sem vínculo)
-│   └── graca-comum/
-│       └── _index.md         # projetos sem vínculo confessional (graça comum)
-├── layouts/
-│   ├── index.html            # home: abertura, mapa + lista, cartões
-│   ├── _default/
-│   │   ├── baseof.html       # esqueleto de todas as páginas
-│   │   ├── single.html       # a ficha de uma igreja
-│   │   └── list.html         # a lista de fichas
-│   └── partials/             # topo, rodapé, <head>, árvore de origem
-├── assets/
-│   ├── css/main.css          # todo o CSS, sem framework
-│   └── js/mapa.js            # Leaflet + OpenStreetMap e filtros
-├── docs/                     # operação, cabeçalhos e limites de validação
-├── tests/                    # regressões Node.js e verificações do build
-└── static/
-    ├── images/               # fotos das igrejas + og.png (prévia social 1200×630)
-    ├── logo.svg
-    ├── favicon.svg
-    └── CNAME                 # igrejas.tecnocivismo.com.br
-```
-
-Não há tema externo nem bundler. Node.js é usado somente para as regressões. O CSS e o JavaScript passam pelo pipeline de assets do Hugo (minificação + fingerprint).
-
-O build local valida a presença dos cabeçalhos na raiz e exclui as taxonomias padrão vazias do sitemap. Isso confirma os artefatos gerados, não os cabeçalhos nem as rotas do site publicado. Consulte [segurança e operação](docs/seguranca-e-operacao.md) antes de alterar CSP ou publicação.
+Build, testes, cabeçalhos (CSP), acessibilidade e publicação: [docs/seguranca-e-operacao.md](docs/seguranca-e-operacao.md).
 
 ## Como contribuir com uma ficha
 
-Cada igreja é **um arquivo** em `content/igrejas/`. Para adicionar a sua, copie o modelo abaixo:
+Cada igreja é **um arquivo** em `content/igrejas/`. Copie o modelo, rode o servidor local e abra um Pull Request — ou, sem mexer em código, abra uma [issue](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new) contando a história. A ficha só ganha o selo **publicada** depois que a própria igreja revisa nomes, datas e ênfases.
 
 ```yaml
 ---
@@ -133,16 +68,12 @@ resumo: "Uma frase que resume a igreja."
 fonte: "Entrevista com ..., em novembro de 2026."
 origem:                         # de onde a igreja veio
   nome: "Missão da IPB na Baixada Maranhense"
-  igreja: ""                    # slug da igreja-mãe (ex.: "presbiteriana"); é o que monta a árvore
+  igreja: ""                    # slug da igreja-mãe (ex.: "presbiteriana"); monta a árvore
 ramificacoes:                   # congregações ou igrejas que nasceram desta
   - nome: "Congregação do Bairro Novo"
     bairro: "Bairro Novo"
     ano: 2004
     situacao: "ativa"
-linha_do_tempo:
-  - ano: "1987"
-    titulo: "Primeiro culto"
-    texto: "O que aconteceu, contado por quem estava lá."
 ---
 
 ## A história
@@ -150,36 +81,16 @@ linha_do_tempo:
 Texto em Markdown, com as fontes citadas no fim.
 ```
 
-Depois disso:
+Campos opcionais: `familia` e `tracos`, `dia_de_guarda` (`sabado`, `dia-do-senhor`, `nenhum`), `presbiterio`, `cronograma` (só dias regulares de culto ou estudo), `sociedades`, `redes`, `fontes` (lista com `rotulo` e `url`; sem HTML). O site público mantém fatos duráveis, história e divisões internas; liturgias, anotações de sermões, mensagens datadas e programação variável ficam fora.
 
-1. Abra um `hugo server` e confira a ficha no navegador.
-2. Abra um **Pull Request** — ou, se preferir não mexer em código, abra uma [issue](https://github.com/tecnocivismo/igrejas-pinheiro/issues/new) contando a história. Ela é transcrita para o site.
-3. A ficha só ganha o selo **publicada** depois que a própria igreja revisa nomes, datas e ênfases.
-
-### Campos opcionais da ficha
-
-Além dos campos acima, a ficha aceita blocos que aparecem só quando preenchidos. Igreja sem o dado simplesmente não mostra o bloco: não há campo vazio nem texto de lacuna.
-
-`fonte` é texto simples, sem HTML. Para fontes clicáveis, use `fontes` como lista com `rotulo` e `url` em cada item. O template escapa os rótulos e o Hugo valida o contexto do endereço.
-
-- `familia` e `tracos`: tradição (ex.: `"Reformada"`, com `tracos: ["Presbiteriana (IPB)"]`).
-- `dia_de_guarda`: `"sabado"`, `"dia-do-senhor"` ou `"nenhum"`. Sabatista é quem guarda o sábado.
-- `presbiterio`: nome do presbitério, para igrejas presbiterianas.
-- `cronograma`: use apenas os dias regulares de culto ou estudo que devam permanecer no perfil público; não inclua horários ou programação variável.
-- `sociedades` e `redes`: listas de nomes e canais institucionais estáveis, como no perfil da Presbiteriana de Pinheiro.
-
-O site público mantém fatos institucionais duráveis, história e divisões internas. Não publique aqui liturgias, anotações de sermões, mensagens datadas ou programações que mudam, como a agenda da UMP. Esses materiais pertencem a ferramentas privadas de gestão.
-
-### Projetos sociais
-
-Projetos ficam em `content/projetos/` e aparecem na home e no mapa com um marcador em losango. Podem estar ligados a uma igreja ou ser independentes:
+**Projetos** (`content/projetos/`) aparecem na home e no mapa com um losango, ligados a uma igreja ou independentes:
 
 ```yaml
 ---
 title: "Escolinha de futebol do Bairro Novo"
 tipo: "Esporte"                 # Esporte | Educação | Assistência | Cultura ...
 vinculo: "Assembleia de Deus — Ministério de Pinheiro"   # ou vazio, se independente
-igreja: "/igrejas/assembleia-de-deus-missao/"           # opcional: link para a ficha
+igreja: "/igrejas/assembleia-de-deus-missao/"           # opcional
 publico: "Crianças e adolescentes"
 quando: "Sábados, 8h"
 bairro: "Bairro Novo"
@@ -191,74 +102,26 @@ precisao: "aproximada"
 resumo: "Uma frase sobre o projeto."
 fonte: "Conversa com o coordenador, em novembro de 2026."
 ---
-
-## Como funciona
-
-Texto em Markdown.
 ```
 
-### Graça comum em ação
+**Graça comum** (`content/graca-comum/`) usa o mesmo modelo de projeto, sem os campos `vinculo` e `igreja`, e aparece no mapa com marcador vazado e filtro próprio.
 
-Projetos **sem vínculo confessional** ficam em `content/graca-comum/`, com página própria, marcador vazado no mapa e filtro “Graça comum”. O critério é negativo: se o projeto é assumidamente cristão ou tem igreja por trás, ele vai para `content/projetos/`; se é só gente fazendo o bem, vai para cá.
-
-```yaml
----
-title: "Nome do projeto"
-tipo: "Esporte"                 # Esporte | Educação | Assistência | Cultura ...
-bairro: "Centro"
-endereco: "Rua ... — Pinheiro — MA"
-coords:
-  lat: -2.5300
-  lng: -45.0900
-precisao: "aproximada"
-resumo: "Uma frase sobre o projeto."
-fonte: "Como se soube do projeto, em novembro de 2026."
----
-
-## Como funciona
-
-Texto em Markdown.
-```
-
-Não há campo de vínculo: por definição, esses projetos não têm igreja nem denominação por trás.
-
-### Fotos
-
-Envie a foto para `static/images/`, de preferência na largura de 1200 px, com o crédito de quem fotografou no campo `foto_credito`. Fotos de fachada, cultos antigos, atas e boletins são todas bem-vindas — desde que você tenha autorização para publicá-las.
+**Fotos**: envie para `static/images/`, de preferência com 1200 px de largura e crédito em `foto_credito`.
 
 ## Princípios editoriais
 
 - **Nada de história inventada.** Campo sem informação fica visivelmente vazio.
 - **A igreja tem a palavra final** sobre a própria história.
-- **Fonte à vista.** Toda ficha lista o que foi usado, para que qualquer pessoa possa conferir e contestar.
-- **Informação durável.** Perfis públicos podem registrar divisões internas e dias regulares de culto, mas não programação variável, liturgias ou anotações de sermões.
+- **Fonte à vista.** Toda ficha lista o que foi usado.
+- **Informação durável.** Fatos institucionais, história e divisões internas; sem programação variável, liturgias ou sermões.
 - **Sem hierarquia entre igrejas.** O acervo registra, não ranqueia.
-- **Independência.** O projeto não tem vínculo com denominação, convenção ou igreja alguma, e não recebe dinheiro de ninguém.
-
-## Tecnologia
-
-| Peça | Escolha | Por quê |
-| --- | --- | --- |
-| Gerador | [Hugo](https://gohugo.io) | Um binário, build em milissegundos, saída 100% estática |
-| Mapa | [Leaflet](https://leafletjs.com) + [OpenStreetMap](https://www.openstreetmap.org/copyright) | Sem chave de API, sem custo, dados abertos |
-| Fonte tipográfica | [Inter](https://fonts.google.com/specimen/Inter), servida pelo Google Fonts | A pilha inclui fontes de sistema como fallback |
-| CSS | escrito à mão | Sem framework, sem dependência para quebrar |
-
-O repositório não inclui cookies nem analytics. O navegador solicita a folha de estilos do Google Fonts e os tiles do OpenStreetMap; esses provedores recebem as requisições normais do navegador. O mapa também carrega Leaflet de `unpkg.com`.
+- **Independência.** Sem vínculo com denominação, convenção ou igreja, e sem dinheiro de ninguém.
 
 ## Licença
 
-- **Conteúdo** (textos, histórias, fichas): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br) — use, adapte e compartilhe citando a fonte.
-- **Código** (layouts, CSS, JS): [MIT](LICENSE).
+- **Conteúdo** (textos, histórias, fichas): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
+- **Código** (layouts, CSS, JS): [MIT](LICENSE)
 
 ## Créditos
 
-- Às igrejas e às pessoas que contaram suas histórias.
-- Ao documentário dos 31 anos da Igreja Presbiteriana de Pinheiro, base da primeira ficha.
-- Aos colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), pela base cartográfica.
-
----
-
-<div align="center">
-<sub>Feito em Pinheiro, Maranhão. A história é contada por muitas vozes.</sub>
-</div>
+Às igrejas e às pessoas que contaram suas histórias; ao documentário dos 31 anos da Igreja Presbiteriana de Pinheiro; aos colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
